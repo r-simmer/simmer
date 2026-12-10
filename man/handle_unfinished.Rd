@@ -25,6 +25,11 @@ Activity for setting a drop-out trajectory for unfinished arrivals, i.e.,
 those dropped from a resource (due to preemption, resource shrinkage or a
 rejected \code{\link{seize}}) or those that \code{\link{leave}} a trajectory.
 }
+\details{
+If an arrival completes the drop-out trajectory, its \code{finished} flag
+in \code{\link{get_mon_arrivals}} is \code{TRUE}, even though it did not
+complete the original trajectory.
+}
 \examples{
 traj <- trajectory() \%>\%
   log_("arrived") \%>\%

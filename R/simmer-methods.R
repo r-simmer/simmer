@@ -284,11 +284,11 @@ peek.simmer <- function(.env, steps=1, verbose=FALSE) {
 #' However, with \code{queue_size_strict=TRUE}, the maximum \code{queue_size} is
 #' guaranteed, and thus some entities will be rejected (dropped) by the resource.
 #'
-#' Whenever an arrival is rejected (due to a server drop or a queue drop), it
-#' will set the \code{finished} flag to \code{FALSE} in the output of
-#' \code{\link{get_mon_arrivals}}. Unfinished arrivals can be handled with a
-#' drop-out trajectory that can be set using the \code{\link{handle_unfinished}}
-#' activity.
+#' An arrival that terminates due to rejection (a server or queue drop) is
+#' reported with \code{finished=FALSE} in \code{\link{get_mon_arrivals}}.
+#' However, if a rejected arrival completes its remaining activities after
+#' following a fallback path (see \code{\link{seize}} or
+#' \code{\link{handle_unfinished}}), it is reported with \code{finished=TRUE}.
 #'
 #' @return Returns the simulation environment.
 #' @seealso Convenience functions: \code{\link{schedule}}.
@@ -537,8 +537,20 @@ add_global.simmer <- function(.env, key, value) {
 #'
 #' @param .envs the simulation environment (or a list of environments).
 #' @param per_resource if \code{TRUE}, statistics will be reported on a per-resource basis.
-#' @param ongoing if \code{TRUE}, ongoing arrivals will be reported. The columns
-#' \code{end_time} and \code{finished} of these arrivals are reported as \code{NA}s.
+#' @param ongoing if \code{TRUE}, ongoing arrivals are included in the output.
+#' Their \code{end_time} and \code{activity_time} are \code{NA}. When
+#' \code{per_resource=FALSE}, their \code{finished} flag is \code{FALSE}.
+#'
+#' @details The \code{finished} column (only available when \code{per_resource=FALSE})
+#' indicates whether an arrival completed its trajectory. This includes arrivals
+#' that complete a drop-out trajectory after rejection or reneging. Therefore,
+#' \code{finished=TRUE} does not necessarily indicate a successful outcome in
+#' the process being modelled. To distinguish such outcomes, record them
+#' explicitly with \code{\link{set_attribute}} and enable attribute monitoring
+#' on the source (\code{mon=2}).
+#'
+#' When \code{ongoing=TRUE}, distinguish ongoing arrivals from those that
+#' terminated prematurely by checking whether \code{end_time} is missing.
 #'
 #' @return Returns a data frame.
 #' @name get_mon
