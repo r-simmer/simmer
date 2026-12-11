@@ -1,3 +1,9 @@
+# simmer devel
+
+## Minor changes and fixes
+
+- Several documentation improvements (#337).
+
 # simmer 4.4.7
 
 ## New features
