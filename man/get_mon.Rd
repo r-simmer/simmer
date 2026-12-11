@@ -18,12 +18,25 @@ get_mon_resources(.envs)
 
 \item{per_resource}{if \code{TRUE}, statistics will be reported on a per-resource basis.}
 
-\item{ongoing}{if \code{TRUE}, ongoing arrivals will be reported. The columns
-\code{end_time} and \code{finished} of these arrivals are reported as \code{NA}s.}
+\item{ongoing}{if \code{TRUE}, ongoing arrivals are included in the output.
+Their \code{end_time} and \code{activity_time} are \code{NA}. When
+\code{per_resource=FALSE}, their \code{finished} flag is \code{FALSE}.}
 }
 \value{
 Returns a data frame.
 }
 \description{
 Getters for obtaining monitored data (if any) about arrivals, attributes and resources.
+}
+\details{
+The \code{finished} column (only available when \code{per_resource=FALSE})
+indicates whether an arrival completed its trajectory. This includes arrivals
+that complete a drop-out trajectory after rejection or reneging. Therefore,
+\code{finished=TRUE} does not necessarily indicate a successful outcome in
+the process being modelled. To distinguish such outcomes, record them
+explicitly with \code{\link{set_attribute}} and enable attribute monitoring
+on the source (\code{mon=2}).
+
+When \code{ongoing=TRUE}, distinguish ongoing arrivals from those that
+terminated prematurely by checking whether \code{end_time} is missing.
 }

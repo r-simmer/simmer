@@ -62,11 +62,11 @@ By default in both cases, the excess of items in the queue is allowed.
 However, with \code{queue_size_strict=TRUE}, the maximum \code{queue_size} is
 guaranteed, and thus some entities will be rejected (dropped) by the resource.
 
-Whenever an arrival is rejected (due to a server drop or a queue drop), it
-will set the \code{finished} flag to \code{FALSE} in the output of
-\code{\link{get_mon_arrivals}}. Unfinished arrivals can be handled with a
-drop-out trajectory that can be set using the \code{\link{handle_unfinished}}
-activity.
+An arrival that terminates due to rejection (a server or queue drop) is
+reported with \code{finished=FALSE} in \code{\link{get_mon_arrivals}}.
+However, if a rejected arrival completes its remaining activities after
+following a fallback path (see \code{\link{seize}} or
+\code{\link{handle_unfinished}}), it is reported with \code{finished=TRUE}.
 }
 \seealso{
 Convenience functions: \code{\link{schedule}}.

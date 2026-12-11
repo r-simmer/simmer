@@ -1168,10 +1168,16 @@ rollback.trajectory <- function(
 #'
 #' @return Returns the trajectory object.
 #'
-#' @details Arrivals that leave the trajectory will set the \code{finished} flag
-#' to \code{FALSE} in the output of \code{\link{get_mon_arrivals}}. Unfinished
-#' arrivals can be handled with a drop-out trajectory that can be set using the
-#' optional argument \code{out} or the \code{\link{handle_unfinished}} activity.
+#' @details Arrivals that terminate due to leaving or reneging are reported with
+#' \code{finished=FALSE} in \code{\link{get_mon_arrivals}}. If an arrival
+#' completes a drop-out trajectory supplied through the optional argument
+#' \code{out} or the \code{\link{handle_unfinished}} activity, it is reported
+#' with \code{finished=TRUE} instead.
+#'
+#' Only one reneging condition can be active for an arrival at a time. A call
+#' to \code{renege_in} or \code{renege_if} replaces any existing timer or signal
+#' for that arrival, rather than adding a second condition. The
+#' \code{renege_abort} activity cancels the active condition.
 #'
 #' Note that, for historical reasons, \code{leave} has \code{keep_seized=TRUE}
 #' by default, while \code{renege_*} does not.
@@ -1342,6 +1348,10 @@ renege_abort.trajectory <- function(
 #' @inheritParams seize
 #' @param handler trajectory object to handle unfinished arrivals. A \code{NULL}
 #' value will unset the drop-out trajectory.
+#'
+#' @details If an arrival completes the drop-out trajectory, its \code{finished} flag
+#' in \code{\link{get_mon_arrivals}} is \code{TRUE}, even though it did not
+#' complete the original trajectory.
 #'
 #' @return Returns the trajectory object.
 #'
